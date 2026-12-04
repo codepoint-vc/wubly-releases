@@ -1,2 +1,2 @@
-*.cmd text eol=crlf
-*.ps1 text eol=crlf
+# Stored with Windows line endings as-is: raw.githubusercontent.com serves the stored bytes, and cmd needs CRLF.
+*.cmd -text
