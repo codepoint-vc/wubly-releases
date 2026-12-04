@@ -20,7 +20,9 @@ $path = Join-Path $dir $exe.name
 try {
   Write-Host "Downloading $($exe.name) ($([math]::Round($exe.size / 1MB)) MB)..."
   Invoke-WebRequest $exe.browser_download_url -OutFile $path -UseBasicParsing
-  $expected = ((Invoke-WebRequest $sum.browser_download_url -UseBasicParsing).Content -split '\s+')[0].Trim().ToLower()
+  # Saved to a file and read as text: Windows PowerShell 5.1 returns an octet-stream response's Content as bytes.
+  Invoke-WebRequest $sum.browser_download_url -OutFile "$path.sha256" -UseBasicParsing
+  $expected = ((Get-Content "$path.sha256" -Raw).Trim() -split '\s+')[0].ToLower()
   $actual = (Get-FileHash $path -Algorithm SHA256).Hash.ToLower()
   if ($actual -ne $expected) { throw "Checksum mismatch: expected $expected, got $actual. Not installing." }
 
